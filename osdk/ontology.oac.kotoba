@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-1345
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityeducationmanagement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-1345")
+  (:iri-base "https://itonami.cloud/ns/community-education-management#")
+
+  (class :community-education-management/EducationProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:community-education-management/DomainGovernedArtifact])
+    (:primary-key :community-education-management/entityId)
+    (:required [:community-education-management/entityId :community-education-management/programName :community-education-management/requiredCredits :community-education-management/accreditationStart :community-education-management/accreditationEnd :community-education-management/isActive])
+    (:invariant "The proposed completed-credits sum must be ≥ the program's registered required-credits; no partial credit is permitted.")
+    (:meaning "Advisor node in the langgraph StateGraph (intake → advise) that evaluates credit arithmetic and accreditation containment for a student enro"))
+
+  (class :community-education-management/StudentEnrollment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-education-management/DomainGovernedArtifact])
+    (:primary-key :community-education-management/entityId)
+    (:required [:community-education-management/entityId :community-education-management/studentName :community-education-management/completedCredits :community-education-management/enrollmentDate :community-education-management/isForeignProgram])
+    (:invariant "The proposed as-of day must fall inside the program's registered accreditation window (interval containment); an expired accreditation certi")
+    (:meaning "Governor node in the langgraph StateGraph (govern → decide → commit/hold) that issues the final verdict with human-approval interrupt."))
+
+  (class :community-education-management/AdvisoryDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-education-management/DomainGovernedArtifact])
+    (:primary-key :community-education-management/entityId)
+    (:required [:community-education-management/entityId :community-education-management/recommendation :community-education-management/rationale :community-education-management/proposedAsOfDate :community-education-management/decisionTimestamp])
+    (:invariant "Only registered organizational identities may invoke actor endpoints; unregistered or foreign program identities are rejected.")
+    (:meaning "Identity management layer (src/eduman/actor.kotoba) that authenticates and scopes the advisory and governance actors."))
+
+  (class :community-education-management/GovernanceVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:community-education-management/DomainGovernedArtifact])
+    (:primary-key :community-education-management/entityId)
+    (:required [:community-education-management/entityId :community-education-management/verdict :community-education-management/humanApprover :community-education-management/approvalTimestamp :community-education-management/isCommitted])
+    (:invariant "All ledger entries are append-only and immutable; no mutation or deletion of existing entries is permitted.")
+    (:meaning "Persistence layer (src/eduman/store.kotoba) that maintains the audit ledger and state transitions."))
+
+  (class :community-education-management/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-education-management/DomainGovernedArtifact])
+    (:primary-key :community-education-management/entityId)
+    (:required [:community-education-management/entityId :community-education-management/actionType :community-education-management/actorId :community-education-management/occurredAt :community-education-management/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a governance decision or state transition."))
+
+  (relation :community-education-management/programHasEnrollment
+    (:from :community-education-management/EducationProgram)
+    (:to :community-education-management/StudentEnrollment)
+    (:foreign-key :community-education-management/entityId))
+
+  (relation :community-education-management/enrollmentHasAdvisory
+    (:from :community-education-management/StudentEnrollment)
+    (:to :community-education-management/AdvisoryDecision)
+    (:foreign-key :community-education-management/entityId))
+
+  (relation :community-education-management/advisoryLeadsToVerdict
+    (:from :community-education-management/AdvisoryDecision)
+    (:to :community-education-management/GovernanceVerdict)
+    (:foreign-key :community-education-management/entityId))
+
+  (relation :community-education-management/verdictRecordedInLedger
+    (:from :community-education-management/GovernanceVerdict)
+    (:to :community-education-management/AuditLedgerEntry)
+    (:foreign-key :community-education-management/entityId))
+
+  (action :community-education-management/validate-credit-arithmetic
+    (:target :community-education-management/StudentEnrollment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks that the student's completed credits meet or exceed the program's required credits. Rejects if arithmetic invariant is violated."))
+
+  (action :community-education-management/check-accreditation-window
+    (:target :community-education-management/EducationProgram)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies that the proposed as-of date falls within the program's accreditation window. Expired accreditation is void."))
+
+  (action :community-education-management/submit-advisory-decision
+    (:target :community-education-management/AdvisoryDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an advisory recommendation from the EducationManagersAdvisor for a student's enrollment review."))
+
+  (action :community-education-management/issue-governance-verdict
+    (:target :community-education-management/GovernanceVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a final commit or hold verdict from the EducationManagersGovernor, requiring human-approval interrupt."))
+
+  (action :community-education-management/append-audit-entry
+    (:target :community-education-management/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a state transition or decision."))
+
+)
