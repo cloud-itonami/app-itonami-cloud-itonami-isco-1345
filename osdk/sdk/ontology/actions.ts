@@ -1,5 +1,3 @@
-export { appendAuditEntry } from './actions/appendAuditEntry.js';
-export { checkAccreditationWindow } from './actions/checkAccreditationWindow.js';
-export { issueGovernanceVerdict } from './actions/issueGovernanceVerdict.js';
-export { submitAdvisoryDecision } from './actions/submitAdvisoryDecision.js';
-export { validateCreditArithmetic } from './actions/validateCreditArithmetic.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

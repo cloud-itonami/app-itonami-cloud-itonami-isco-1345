@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StudentEnrollment } from './StudentEnrollment.js';
+import type { Isco1345ConceptNode } from './Isco1345ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EducationProgram {
+export namespace Isco1345CrosswalkEdge {
   export type PropertyKeys =
-    | 'accreditationEnd'
-    | 'accreditationStart'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'programName'
-    | 'requiredCredits'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly enrollments: StudentEnrollment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1345ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccreditationEnd'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accreditationEnd: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccreditationStart'
+     *   display name: 'ConceptNodeId'
      */
-    readonly accreditationStart: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace EducationProgram {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace EducationProgram {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly programName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiredCredits'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiredCredits: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace EducationProgram {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EducationProgram, EducationProgram.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1345CrosswalkEdge, Isco1345CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EducationProgram.Props = keyof EducationProgram.Props,
-  > = $Osdk.Instance<EducationProgram, OPTIONS, K>;
+    K extends keyof Isco1345CrosswalkEdge.Props = keyof Isco1345CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1345CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EducationProgram.Props = keyof EducationProgram.Props,
+    K extends keyof Isco1345CrosswalkEdge.Props = keyof Isco1345CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EducationProgram extends $ObjectTypeDefinition {
+export interface Isco1345CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EducationProgram';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1345CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EducationProgram.ObjectSet;
-    props: EducationProgram.Props;
-    linksType: EducationProgram.Links;
-    strictProps: EducationProgram.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EducationProgram';
-    description: 'A registered community education program with accreditation window and required-credit thresholds.';
-    displayName: 'Education Program';
+    objectSet: Isco1345CrosswalkEdge.ObjectSet;
+    props: Isco1345CrosswalkEdge.Props;
+    linksType: Isco1345CrosswalkEdge.Links;
+    strictProps: Isco1345CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1345CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1345 concepts to external registries.';
+    displayName: 'ISCO-1345 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface EducationProgram extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enrollments: $ObjectMetadata.Link<StudentEnrollment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1345ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccreditationEnd'
+       *   display name: 'CanonicalTargetId'
        */
-      accreditationEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccreditationStart'
+       *   display name: 'ConceptNodeId'
        */
-      accreditationStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface EducationProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface EducationProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramName'
+       *   display name: 'OntologyVerificationState'
        */
-      programName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiredCredits'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiredCredits: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface EducationProgram extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EducationProgram';
+    rid: 'ri.Isco1345CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EducationProgram = {
+export const Isco1345CrosswalkEdge = {
   type: 'object',
-  apiName: 'EducationProgram',
+  apiName: 'Isco1345CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EducationProgram',
+    rid: 'ri.Isco1345CrosswalkEdge',
   },
-} satisfies EducationProgram & { internalDoNotUseMetadata: { rid: string } } as EducationProgram;
+} satisfies Isco1345CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1345CrosswalkEdge;

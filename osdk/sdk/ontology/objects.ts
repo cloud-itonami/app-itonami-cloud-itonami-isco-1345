@@ -1,5 +1,6 @@
-export { AdvisoryDecision } from './objects/AdvisoryDecision.js';
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { EducationProgram } from './objects/EducationProgram.js';
-export { GovernanceVerdict } from './objects/GovernanceVerdict.js';
-export { StudentEnrollment } from './objects/StudentEnrollment.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco1345ConceptNode } from './objects/Isco1345ConceptNode.js';
+export { Isco1345CrosswalkEdge } from './objects/Isco1345CrosswalkEdge.js';
+export { Isco1345Receipt } from './objects/Isco1345Receipt.js';
+export { Isco1345SchemeEntry } from './objects/Isco1345SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

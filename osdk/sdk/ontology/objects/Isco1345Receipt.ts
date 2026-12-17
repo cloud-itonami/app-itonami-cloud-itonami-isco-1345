@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AdvisoryDecision } from './AdvisoryDecision.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco1345SchemeEntry } from './Isco1345SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceVerdict {
+export namespace Isco1345Receipt {
   export type PropertyKeys =
-    | 'approvalTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'humanApprover'
-    | 'isCommitted'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verdict';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly advisory: $SingleLinkAccessor<AdvisoryDecision>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1345SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace GovernanceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,15 +70,39 @@ export namespace GovernanceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'HumanApprover'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanApprover: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCommitted'
+     *   display name: 'ReceiptId'
      */
-    readonly isCommitted: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,41 +118,41 @@ export namespace GovernanceVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'Verdict'
+     *   display name: 'VerifiedAt'
      */
-    readonly verdict: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceVerdict, GovernanceVerdict.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1345Receipt, Isco1345Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceVerdict.Props = keyof GovernanceVerdict.Props,
-  > = $Osdk.Instance<GovernanceVerdict, OPTIONS, K>;
+    K extends keyof Isco1345Receipt.Props = keyof Isco1345Receipt.Props,
+  > = $Osdk.Instance<Isco1345Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceVerdict.Props = keyof GovernanceVerdict.Props,
+    K extends keyof Isco1345Receipt.Props = keyof Isco1345Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceVerdict extends $ObjectTypeDefinition {
+export interface Isco1345Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceVerdict';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1345Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceVerdict.ObjectSet;
-    props: GovernanceVerdict.Props;
-    linksType: GovernanceVerdict.Links;
-    strictProps: GovernanceVerdict.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GovernanceVerdict';
-    description: 'The final governance verdict issued by the EducationManagersGovernor after human-approval interrupt.';
-    displayName: 'Governance Verdict';
+    objectSet: Isco1345Receipt.ObjectSet;
+    props: Isco1345Receipt.Props;
+    linksType: Isco1345Receipt.Links;
+    strictProps: Isco1345Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1345Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1345.';
+    displayName: 'ISCO-1345 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,25 +160,24 @@ export interface GovernanceVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisory: $ObjectMetadata.Link<AdvisoryDecision, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco1345SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +193,6 @@ export interface GovernanceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -193,15 +205,39 @@ export interface GovernanceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HumanApprover'
+       *   display name: 'OntologyVerificationState'
        */
-      humanApprover: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCommitted'
+       *   display name: 'ReceiptId'
        */
-      isCommitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,25 +253,25 @@ export interface GovernanceVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verdict'
+       *   display name: 'VerifiedAt'
        */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceVerdict';
+    rid: 'ri.Isco1345Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceVerdict = {
+export const Isco1345Receipt = {
   type: 'object',
-  apiName: 'GovernanceVerdict',
+  apiName: 'Isco1345Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceVerdict',
+    rid: 'ri.Isco1345Receipt',
   },
-} satisfies GovernanceVerdict & { internalDoNotUseMetadata: { rid: string } } as GovernanceVerdict;
+} satisfies Isco1345Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1345Receipt;
