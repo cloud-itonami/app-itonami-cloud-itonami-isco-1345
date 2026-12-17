@@ -1,21 +1,16 @@
-export {
-  appendAuditEntry,
-  checkAccreditationWindow,
-  issueGovernanceVerdict,
-  submitAdvisoryDecision,
-  validateCreditArithmetic,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvisoryDecision,
-  AuditLedgerEntry,
-  EducationProgram,
-  GovernanceVerdict,
-  StudentEnrollment,
+  RepositoryAnchor,
+  Isco1345ConceptNode,
+  Isco1345CrosswalkEdge,
+  Isco1345Receipt,
+  Isco1345SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
